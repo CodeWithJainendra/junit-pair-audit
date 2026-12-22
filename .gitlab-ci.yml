@@ -1,0 +1,8 @@
+audit:
+  image: python:3.12-slim
+  timeout: 3 minutes
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  script:
+    - python3 -m unittest -v
+    - python3 -O -m unittest -v
